@@ -11,7 +11,7 @@ namespace YMH219Translator.Services;
 public sealed class CeviriServisi : IDisposable
 {
     private const string TabanAdres = "https://api.mymemory.translated.net/get";
-    private const int MaksimumBayt = 500; // MyMemory ücretsiz sınırı
+    public const int MaksimumBayt = 500; // MyMemory ücretsiz sınırı
 
     private readonly HttpClient _http;
 
