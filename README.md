@@ -54,12 +54,8 @@ Form1.Designer.cs  Arayüz yerleşimi
 ```
 
 ## Ekran Görüntüleri
-
-> Uygulamayı çalıştırıp ekran görüntülerini `screenshots/` klasörüne ekleyin.
-
-![Başarılı çeviri](screenshots/ceviri.png)
-
-![Çevrimdışı hata mesajı](screenshots/hata-cevrimdisi.png)
+![alt text](Screen.png)
+![alt text](Screen1.png)
 
 ## Bilinen Sınırlamalar / Geliştirme Notları
 
@@ -67,3 +63,8 @@ Form1.Designer.cs  Arayüz yerleşimi
 - Otomatik dil algılama yoktur; kaynak dil elle seçilir.
 - Geçmiş yalnızca çalışma süresince bellekte tutulur; kalıcı olması için dosyaya kaydedilmelidir.
 - Olası geliştirme: çevrilen metni sesli okutma.
+
+## Öğrenci Bilgileri
+- Ad Soyad: SelimYagbasan
+- Öğrenci Numarası: 250541111
+- Ders: Nesne Tabanlı Programlama (YMH 219)
