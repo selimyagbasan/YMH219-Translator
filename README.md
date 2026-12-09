@@ -4,9 +4,6 @@
 
 Kullanıcının girdiği metni, bir web servisine (MyMemory Translation API) asenkron istek göndererek seçilen dile çeviren bir Windows Forms uygulamasıdır.
 
-- **Ad Soyad:** _[ADINIZ SOYADINIZ]_
-- **Öğrenci No:** _[ÖĞRENCİ NUMARANIZ]_
-
 ## Kullanılan Teknolojiler
 
 | Teknoloji | Kullanım |
