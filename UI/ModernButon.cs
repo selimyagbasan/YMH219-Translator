@@ -26,26 +26,47 @@ public class ModernButon : Button
     public ModernButon()
     {
         SetStyle(ControlStyles.UserPaint |
-                 ControlStyles.SupportsTransparentBackColor |
                  ControlStyles.ResizeRedraw |
                  ControlStyles.OptimizedDoubleBuffer, true);
 
-        BackColor = Color.Transparent;
         FlatStyle = FlatStyle.Flat;
         FlatAppearance.BorderSize = 0;
         Cursor = Cursors.Hand;
     }
 
+    protected override void OnParentChanged(EventArgs e) { Invalidate(); base.OnParentChanged(e); }
     protected override void OnMouseEnter(EventArgs e) { _ustunde = true; Invalidate(); base.OnMouseEnter(e); }
     protected override void OnMouseLeave(EventArgs e) { _ustunde = false; _basili = false; Invalidate(); base.OnMouseLeave(e); }
     protected override void OnMouseDown(MouseEventArgs e) { _basili = true; Invalidate(); base.OnMouseDown(e); }
     protected override void OnMouseUp(MouseEventArgs e) { _basili = false; Invalidate(); base.OnMouseUp(e); }
     protected override void OnEnabledChanged(EventArgs e) { Invalidate(); base.OnEnabledChanged(e); }
 
+    // Arka planı OnPaint'te kendimiz boyadığımız için sistemin silmesini kapatıyoruz.
+    protected override void OnPaintBackground(PaintEventArgs pevent) { }
+
+    /// <summary>
+    /// Köşelerde görünecek gerçek zemin rengini bulur: şeffaf üst kontrolleri atlar,
+    /// KartPanel içindeyse kartın beyazını, değilse ilk opak atanın rengini döndürür.
+    /// </summary>
+    private Color ZeminRengi()
+    {
+        for (Control? c = Parent; c != null; c = c.Parent)
+        {
+            if (c is KartPanel) return Tema.Kart;
+            if (c.BackColor.A == 255) return c.BackColor;
+        }
+        return Tema.Zemin;
+    }
+
     protected override void OnPaint(PaintEventArgs e)
     {
         var g = e.Graphics;
+
+        // Önce tüm alanı zemin rengiyle doldur: yuvarlak köşelerdeki karartı bundan kaynaklanıyordu.
+        g.Clear(ZeminRengi());
+
         g.SmoothingMode = SmoothingMode.AntiAlias;
+        g.PixelOffsetMode = PixelOffsetMode.Half;
 
         Color dolgu, yazi;
         Color? kenar = null;
