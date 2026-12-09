@@ -33,10 +33,14 @@ Kullanıcının girdiği metni, bir web servisine (MyMemory Translation API) ase
 
 ## Temel Özellikler
 
+- Modern, kart tabanlı arayüz: koyu başlık bandı, yan yana kaynak/çeviri kartları, yuvarlak köşeli butonlar (üzerine gelince/basılınca renk değiştirir)
 - Hazır dil listesinden (12 dil) kaynak ve hedef dil seçimi; ⇄ ile dilleri tersine çevirme
+- Canlı bayt sayacı (500 bayt sınırı aşılınca kırmızıya döner), tek tıkla **Kopyala** ve **Temizle**
+- Durum çubuğu: renkli durum noktası (gri: bilgi, yeşil: başarı, kırmızı: hata, mavi: çevriliyor) ve bekleme çubuğu
+- Pencere büyütülüp küçültüldüğünde yerleşim uyum sağlar (TableLayoutPanel)
 - Asenkron çeviri: istek sürerken arayüz donmaz, "Çevriliyor..." geri bildirimi gösterilir
 - Anlaşılır hata mesajları: internet yok, zaman aşımı, servis hatası, boş/aşırı uzun metin, aynı dil seçimi, günlük kota dolması. Uygulama hata durumunda kapanmaz
-- Çeviri geçmişini listeleme, temizleme ve `.txt` dosyasına kaydetme
+- Çeviri geçmişi tablo olarak listelenir (en yeni üstte); satıra çift tıklayınca çeviri geri yüklenir; geçmiş temizlenebilir ve `.txt` dosyasına kaydedilebilir
 - Çeviri işlemi `CeviriServisi` sınıfında kapsüllenmiştir
 
 ## Proje Yapısı
@@ -44,7 +48,9 @@ Kullanıcının girdiği metni, bir web servisine (MyMemory Translation API) ase
 ```
 Models/      Dil.cs, CeviriKaydi.cs
 Services/    CeviriServisi.cs (HttpClient + JSON), CeviriHatasi.cs, GecmisDeposu.cs
+UI/          Tema.cs (renk/yazı tipi), KartPanel.cs, ModernButon.cs (özel kontroller)
 Form1.cs     Arayüz olayları (servisi çağırır, sonucu gösterir)
+Form1.Designer.cs  Arayüz yerleşimi
 ```
 
 ## Ekran Görüntüleri
